@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Learning Through Play — Rural Education</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header class="nav">
+    <h1 id="app-name">Learning Through Play</h1>
+    <nav>
+      <a href="#hero" data-i18n="menu.home">Home</a>
+      <a href="#quiz" data-i18n="menu.modules">Modules</a>
+      <a href="#impact" data-i18n="menu.impact">Impact</a>
+    </nav>
+  </header>
+  <button id="themeToggle" data-i18n="common.themeToggle">🌓 Toggle Theme</button>
+  <select onchange="changeLanguage(this.value)">
+    <option value="en">English</option>
+    <option value="ta">தமிழ்</option>
+    <option value="hi">हिन्दी</option>
+    <option value="te">తెలుగు</option>
+    <option value="or">ଓଡ଼ିଆ</option>
+  </select>
+
+  <section id="hero">
+    <h2 data-i18n="hero.welcome">Welcome to Rural Education Platform</h2>
+    <p data-i18n="hero.tagline">Making learning fun and accessible for rural communities.</p>
+    <p data-i18n="hero.instruction">Select a module below to begin your learning journey.</p>
+  </section>
+
+  <section id="quiz">
+    <h2 data-i18n="quiz.title">🎮 Choose a Learning Module</h2>
+
+    <div class="subject-select">
+      <button onclick="loadSubject('math')" data-i18n="quiz.subject.math">🧮 Maths Quiz</button>
+      <button onclick="loadSubject('science')" data-i18n="quiz.subject.science">🔬 Science Quiz</button>
+      <button onclick="loadWordWall()" data-i18n="menu.wordWall">📚 Science Word Wall</button>
+      <button onclick="loadMathGame()" data-i18n="menu.mathGame">🎯 Math Game</button>
+      <button onclick="loadVisualGame()" data-i18n="menu.visualGame">🖼 Visual Game</button>
+      <button onclick="loadSolarGame()" data-i18n="menu.solarGame">☀ Solar System Game</button>
+    </div>
+
+    <div class="status-row">
+      <div><span data-i18n="status.coins">🪙 Coins:</span> <span id="coins">0</span></div>
+      <div><span data-i18n="status.badges">🏆 Badges:</span> <span id="badges">None</span></div>
+      <div><span data-i18n="status.lives">❤ Lives:</span> <span id="lives">3</span></div>
+    </div>
+    <div class="lives-container" id="livesContainer">
+      <span class="heart full" id="life1">❤</span>
+      <span class="heart full" id="life2">❤</span>
+      <span class="heart full" id="life3">❤</span>
+    </div>
+
+    <div id="questionArea">
+      <p data-i18n="quiz.placeholder">Select a module to start.</p>
+    </div>
+
+    <div class="hint-area">
+      <button onclick="getHint()" data-i18n="quiz.hintBtn">💡 Get Hint</button>
+      <div id="hintText"></div>
+    </div>
+
+    <div id="wordWall" style="display:none;">
+      <h3 data-i18n="wordWall.title">Science Vocabulary</h3>
+      <input type="text" id="searchInput" data-i18n-placeholder="wordWall.searchPlaceholder" placeholder="Search words..." oninput="filterWords()" />
+      <div id="wordGrid"></div>
+      <div id="definitionBox" style="margin-top:10px; font-style:italic;"></div>
+    </div>
+
+    <div id="mathGame" style="display:none;">
+      <h3 data-i18n="mathGame.title">🧠 Drag & Drop Math Game</h3>
+      <div class="game-container" id="mathGameContainer">
+        <div class="problems">
+          <div class="draggable" draggable="true" data-value="8">5 + 3</div>
+          <div class="draggable" draggable="true" data-value="6">10 - 4</div>
+          <div class="draggable" draggable="true" data-value="12">6 × 2</div>
+        </div>
+        <div class="answers">
+          <div class="droppable" data-answer="8"></div>
+          <div class="droppable" data-answer="6"></div>
+          <div class="droppable" data-answer="12"></div>
+        </div>
+      </div>
+      <div id="gameFeedback" style="margin-top:10px; font-weight:bold;"></div>
+    </div>
+
+    <div id="visualGame" style="display:none;">
+      <h3 data-i18n="visualGame.title">🖼 Visual Math Game</h3>
+      <div class="game-container" id="visualGameContainer">
+        <div class="problems">
+          <div class="draggable" draggable="true" data-answer="2">🐶 + 🐶</div>
+          <div class="draggable" draggable="true" data-answer="3">🍎 + 🍎 + 🍎</div>
+          <div class="draggable" draggable="true" data-answer="4">🐠 + 🐠 + 🐠 + 🐠</div>
+        </div>
+        <div class="answers">
+          <div class="droppable" data-answer="2"></div>
+          <div class="droppable" data-answer="3"></div>
+          <div class="droppable" data-answer="4"></div>
+        </div>
+      </div>
+      <div id="visualFeedback" style="margin-top:10px; font-weight:bold;"></div>
+    </div>
+
+    <div id="solarGame" style="display:none;">
+      <h3 data-i18n="solarGame.title">☀ Emoji Solar System Game</h3>
+      <div class="solar-orbits" id="solarGameContainer">
+        <div class="orbit-label droppable" data-planet="Mercury">Mercury</div>
+        <div class="orbit-label droppable" data-planet="Venus">Venus</div>
+        <div class="orbit-label droppable" data-planet="Earth">Earth</div>
+        <div class="orbit-label droppable" data-planet="Mars">Mars</div>
+        <div class="orbit-label droppable" data-planet="Jupiter">Jupiter</div>
+        <div class="orbit-label droppable" data-planet="Saturn">Saturn</div>
+        <div class="orbit-label droppable" data-planet="Uranus">Uranus</div>
+        <div class="orbit-label droppable" data-planet="Neptune">Neptune</div>
+      </div>
+      <div class="planet-emojis">
+        <div class="draggable" draggable="true" data-planet="Mercury">🟤</div>
+        <div class="draggable" draggable="true" data-planet="Venus">🟢</div>
+        <div class="draggable" draggable="true" data-planet="Earth">🌍</div>
+        <div class="draggable" draggable="true" data-planet="Mars">🔴</div>
+        <div class="draggable" draggable="true" data-planet="Jupiter">🪐</div>
+        <div class="draggable" draggable="true" data-planet="Saturn">💫🟡</div>
+        <div class="draggable" draggable="true" data-planet="Uranus">🔵</div>
+        <div class="draggable" draggable="true" data-planet="Neptune">🌊🔵</div>
+      </div>
+      <div id="solarFeedback" style="margin-top:10px; font-weight:bold;"></div>
+    </div>
+  </section>
+
+  <section id="impact">
+    <h2 data-i18n="impact.title">Our Impact</h2>
+    <ul>
+      <li data-i18n="impact.localLang">🌾 Local language support</li>
+      <li data-i18n="impact.offline">📶 Offline-friendly design</li>
+      <li data-i18n="impact.engaging">🎓 Engaging for students and teachers</li>
+    </ul>
+  </section>
+
+  <footer>
+    <p data-i18n="footer.text">© 2025 Learning Through Play — Prototype</p>
+  </footer>
+
+  <script src="https://cdn.jsdelivr.net/npm/i18next/i18next.min.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>

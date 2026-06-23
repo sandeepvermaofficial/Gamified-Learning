@@ -1,0 +1,632 @@
+/* =================================
+   General Reset & Base Styles
+   ================================= */
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    background-image: url('village.jpg');
+    background-size: cover;
+    background-position: center;
+    background-attachment: fixed; /* Keeps the background static on scroll */
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    color: #2c3e50;
+    line-height: 1.6;
+    padding-bottom: 80px; /* Space for the footer */
+    position: relative;
+    transition: background-image 0.5s, color 0.3s;
+}
+
+/* Soft blur overlay for readability */
+body::before {
+    content: "";
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(255, 255, 255, 0.05);
+    backdrop-filter: blur(5px);
+    z-index: -1;
+    transition: background-color 0.3s, backdrop-filter 0.3s;
+}
+
+/* =================================
+   Dark Mode Styles
+   ================================= */
+body.dark-mode {
+    color: #ecf0f1;
+    background-image: url('village-night.jpg');
+}
+
+body.dark-mode::before {
+    background-color: rgba(0, 0, 0, 0.208);
+    backdrop-filter: blur(8px);
+}
+
+body.dark-mode .nav, 
+body.dark-mode footer {
+    background-color: rgba(10, 25, 20, 0.24);
+    border-color: #385947;
+}
+
+body.dark-mode .nav a {
+    color: #a0d8b3;
+}
+
+body.dark-mode section {
+    background-color: rgba(30, 40, 35, 0.055);
+    color: #ecf0f1;
+    border: 1px solid #385947;
+}
+
+body.dark-mode button,
+body.dark-mode .subject-select button {
+    background-color: #385947;
+    color: #fff;
+    border: 1px solid #5a8269;
+}
+
+body.dark-mode button:hover,
+body.dark-mode .subject-select button:hover {
+    background-color: #4a6c5a;
+}
+
+body.dark-mode .droppable {
+    background-color: rgba(255, 255, 255, 0.096);
+    border-color: #5a8269;
+    color: #bdc3c7;
+}
+
+body.dark-mode .droppable.hovered {
+    background-color: #5a8269;
+    color: #fff;
+}
+
+body.dark-mode #questionArea {
+    background-color: rgba(40, 50, 45, 0.185);
+}
+
+body.dark-mode #questionArea label {
+    background-color: #34495e;
+    border-color: #5a8269;
+    color: #ecf0f1;
+}
+
+body.dark-mode #questionArea label:hover {
+    background-color: #4a6c5a;
+}
+
+body.dark-mode .hint-area button {
+    background-color: #b38600;
+}
+
+body.dark-mode .word {
+    background-color: #5555553a;
+    color: #f0f0f0;
+}
+
+body.dark-mode #searchInput {
+    background-color: #3333332f;
+    color: #f0f0f0;
+    border: 1px solid #555;
+}
+
+/* =================================
+   Navigation Bar
+   ================================= */
+.nav {
+    background-color: rgba(255, 255, 255, 0.6);
+    backdrop-filter: blur(10px);
+    padding: 1rem 1.5rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-bottom: 1px solid rgba(0, 0, 0, 0.1);
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    transition: background-color 0.3s;
+}
+
+.nav h1 {
+    font-size: 1.5rem;
+    color: #16a085;
+}
+
+.nav a {
+    color: #16a085;
+    margin-left: 1rem;
+    text-decoration: none;
+    font-weight: bold;
+    transition: color 0.2s;
+}
+
+.nav a:hover {
+    color: #1abc9c;
+}
+
+/* Container for nav controls to group them */
+.nav-controls {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+}
+
+/* Enhanced Language Switcher (Buttons) */
+.lang-switcher button {
+    padding: 0.5rem 0.8rem;
+    font-size: 0.9rem;
+    font-weight: bold;
+    border-radius: 20px;
+    border: 1px solid #16a085;
+    cursor: pointer;
+    background-color: transparent;
+    color: #16a085;
+    transition: all 0.3s ease;
+}
+
+.lang-switcher button:hover {
+    background-color: #16a085;
+    color: white;
+}
+
+/* Theme Toggle Button (now inside nav) */
+#themeToggle {
+    padding: 0.6rem;
+    font-size: 1.2rem; /* Just for the icon */
+    line-height: 0; /* Aligns icon better */
+    border-radius: 50%; /* Makes it circular */
+    border: none;
+    cursor: pointer;
+    background-color: rgba(0, 0, 0, 0.1);
+    transition: all 0.3s ease;
+}
+
+#themeToggle:hover {
+    transform: scale(1.1) ;
+}
+
+
+/* =================================
+   General Section Styles
+   ================================= */
+section {
+    padding: 2rem 1.5rem;
+    background-color: rgba(255, 255, 255, 0.495);
+    border-radius: 16px;
+    margin: 1.5rem;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.05);
+    transition: background-color 0.3s, color 0.3s;
+}
+
+section h2 {
+    font-size: 2rem;
+    margin-bottom: 1rem;
+    color: #16a085;
+    text-align: center;
+}
+
+/* =================================
+   Hero Section
+   ================================= */
+#hero {
+    text-align: center;
+}
+
+#hero h2 {
+    font-size: 2.5rem;
+}
+
+#hero p {
+    font-size: 1.2rem;
+    margin-bottom: 1.5rem;
+}
+
+/* =================================
+   Quiz & Status Section
+   ================================= */
+.subject-select {
+    display: flex;
+    gap: 1rem;
+    flex-wrap: wrap;
+    justify-content: center;
+    margin-bottom: 2rem;
+}
+
+.subject-select button {
+    padding: 0.8rem 1.5rem;
+    background-color: #1abc9c;
+    color: white;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    font-size: 1.1rem;
+    font-weight: bold;
+    transition: background-color 0.3s, transform 0.2s;
+}
+
+.subject-select button:hover {
+    background-color: #16a085;
+    transform: translateY(-2px);
+}
+
+.status-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 2rem;
+    margin-bottom: 1.5rem;
+    font-size: 1.2rem;
+    font-weight: bold;
+    justify-content: center;
+    text-align: center;
+}
+
+.lives-container {
+    display: flex;
+    justify-content: center;
+    gap: 0.5rem;
+}
+
+.heart {
+    font-size: 1.8rem;
+    color: #e74c3c;
+    transition: opacity 0.3s ease, transform 0.3s ease;
+}
+
+.heart.lost {
+    opacity: 0.2;
+}
+
+.heart.pulse {
+    animation: pulse-animation 0.5s ease;
+}
+
+@keyframes pulse-animation {
+    0% { transform: scale(1); }
+    50% { transform: scale(1.3); }
+    100% { transform: scale(1); }
+}
+
+#questionArea {
+    padding: 1.5rem;
+    background-color: rgba(240, 248, 255, 0.571);
+    border-radius: 8px;
+    min-height: 100px;
+    margin-bottom: 1rem;
+    transition: background-color 0.3s;
+}
+
+#questionArea label {
+    display: block;
+    margin-bottom: 0.5rem;
+    padding: 0.8rem;
+    border: 1px solid #bdc3c7;
+    border-radius: 6px;
+    cursor: pointer;
+    background-color: #fff;
+    transition: background-color 0.2s, border-color 0.2s;
+}
+
+#questionArea label:hover {
+    background-color: #ecf0f1;
+    border-color: #16a085;
+}
+
+.hint-area {
+    margin-top: 1rem;
+    text-align: center;
+}
+
+.hint-area button {
+    padding: 0.6rem 1.2rem;
+    background-color: #f39c12;
+    color: white;
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+    transition: background-color 0.2s;
+}
+
+.hint-area button:hover {
+    background-color: #e67e22;
+}
+
+#hintText {
+    margin-top: 1rem;
+    font-style: italic;
+    color: #7f8c8d;
+}
+
+/* =================================
+   Word Wall
+   ================================= */
+#wordWall {
+    text-align: center;
+}
+
+#searchInput {
+    padding: 0.8rem;
+    width: 90%;
+    max-width: 400px;
+    border-radius: 30px;
+    border: 1px solid #ccc;
+    margin-bottom: 1.5rem;
+    font-size: 1rem;
+}
+
+#wordGrid {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.8rem;
+    justify-content: center;
+}
+
+.word {
+    padding: 0.6rem 1.2rem;
+    background-color: #2980b9;
+    color: white;
+    border-radius: 20px;
+    cursor: pointer;
+    transition: background-color 0.2s, transform 0.2s;
+}
+
+.word:hover {
+    background-color: #3498db;
+    transform: translateY(-3px);
+}
+
+#definitionBox {
+    margin-top: 1.5rem;
+    padding: 1rem;
+    background-color: rgba(255, 255, 255, 0.5);
+    border-radius: 8px;
+    min-height: 50px;
+}
+
+/* =================================
+   Drag & Drop Games
+   ================================= */
+/* Enhanced Drag and Drop Game Styles */
+.game-board {
+    display: flex;
+    flex-direction: column;
+    gap: 3rem; /* Increased spacing for better separation */
+    align-items: center;
+    padding: 2rem;
+    background-color: var(--secondary-bg-color);
+    border-radius: 12px;
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.15); /* More prominent shadow */
+}
+
+.problems,
+.answers {
+    width: 100%;
+    display: flex; /* Use flexbox for problems and answers */
+    flex-direction: column;
+    align-items: center;
+}
+
+h3 {
+    text-align: center;
+    margin-bottom: 1.5rem; /* Increased margin below headings */
+    color: var(--text-color);
+    font-size: 1.5rem;
+    font-weight: bold;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+.draggable-container,
+.droppable-container {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 1.5rem; /* Increased gap */
+}
+
+.draggable {
+    padding: 1.25rem 2rem;
+    background-color: var(--accent-color);
+    color: white;
+    border-radius: 12px;
+    cursor: grab;
+    transition: transform 0.2s ease-in-out, box-shadow 0.2s ease-in-out, background-color 0.2s ease;
+    text-align: center;
+    font-size: 1.2em;
+    font-weight: 500;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+}
+
+.draggable:hover {
+    transform: translateY(-5px); /* Lift effect on hover */
+    box-shadow: 0 8px 15px rgba(0, 0, 0, 0.2); /* Enhanced shadow on hover */
+    background-color: #7d3c98; /* A slightly darker shade on hover */
+}
+
+.droppable {
+    min-width: 120px; /* Adjusted minimum width */
+    min-height: 70px; /* Adjusted minimum height */
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border: 3px dashed var(--border-color); /* Thicker dashed border */
+    border-radius: 12px;
+    font-weight: bold;
+    color: var(--text-color);
+    background-color: var(--tertiary-bg-color);
+    transition: background-color 0.2s, border-color 0.2s, transform 0.2s;
+    font-size: 1.2em;
+}
+
+/* New: Styles for different states */
+.droppable.hovered {
+    background-color: var(--highlight-bg-color); /* Use a variable for consistency */
+    border-color: var(--highlight-border-color);
+    transform: scale(1.05); /* Slight scale up on hover */
+}
+
+.droppable.filled {
+    border-style: solid; /* Change border to solid when filled */
+    background-color: #d4edda; /* Light green for correct */
+    border-color: #28a745; /* Dark green border */
+    color: #155724; /* Darker text color */
+    box-shadow: 0 2px 5px rgba(40, 167, 69, 0.3);
+}
+
+.droppable.filled.incorrect {
+    background-color: #f8d7da; /* Light red for incorrect */
+    border-color: #dc3545; /* Dark red border */
+    color: #721c24; /* Darker text color */
+    box-shadow: 0 2px 5px rgba(220, 53, 69, 0.3);
+}
+
+/* Dark Mode Specific Adjustments */
+body.dark-mode .droppable {
+    color: var(--dark-mode-text-color);
+    background-color: #444;
+}
+
+body.dark-mode .droppable.filled {
+    background-color: #1e6c38;
+    border-color: #38c172;
+    color: white;
+}
+
+body.dark-mode .droppable.filled.incorrect {
+    background-color: #923434;
+    border-color: #e3342f;
+    color: white;
+}
+
+/* Solar System Game specific styles */
+.planets-dock {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 1.5rem;
+    margin-bottom: 2rem;
+    padding: 1.5rem;
+    background-color: var(--secondary-bg-color);
+    border-radius: 12px;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+}
+
+.planets-dock .draggable {
+    font-size: 2.5rem;
+    padding: 0.5rem;
+    background: none;
+    border: none;
+    cursor: grab;
+    transition: transform 0.2s ease-in-out, box-shadow 0.2s ease-in-out;
+    border-radius: 50%;
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.planets-dock .draggable:hover {
+    transform: scale(1.1) rotate(5deg);
+    box-shadow: 0 0 15px rgba(255, 255, 255, 0.3);
+}
+
+.solar-system {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 1rem;
+    padding: 1.5rem;
+    border: 2px dashed var(--accent-color);
+    border-radius: 12px;
+    background-color: var(--primary-bg-color);
+}
+
+.solar-system h3 {
+    text-align: center;
+}
+
+.solar-system .droppable {
+    width: 120px;
+    height: 60px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background-color: var(--tertiary-bg-color);
+    border: 2px solid var(--border-color);
+    border-radius: 8px;
+    font-weight: bold;
+    color: var(--text-color);
+    transition: background-color 0.3s ease, border-color 0.3s ease, box-shadow 0.3s ease;
+}
+
+.solar-system .droppable:not(.filled):hover {
+    box-shadow: 0 0 10px rgba(0, 123, 255, 0.5);
+    cursor: pointer;
+}
+
+/* Styles for drag-and-drop states */
+.dragging {
+    opacity: 0.5;
+    cursor: grabbing;
+}
+
+.droppable.hovered {
+    border-color: #007bff;
+    background-color: #e6f3ff;
+    box-shadow: 0 0 15px #007bff;
+}
+
+.droppable.correct {
+    background-color: #d4edda;
+    border-color: #28a745;
+    color: #155724;
+}
+
+.droppable.incorrect {
+    background-color: #f8d7da;
+    border-color: #dc3545;
+    color: #721c24;
+}
+/* =================================
+   Impact Section
+   ================================= */
+#impact ul {
+    list-style-type: none;
+    text-align: center;
+}
+
+#impact li {
+    margin-bottom: 1rem;
+    font-size: 1.2rem;
+}
+
+/* =================================
+   Footer
+   ================================= */
+footer {
+    background-color: rgba(255, 255, 255, 0.6);
+    backdrop-filter: blur(10px);
+    color: #2c3e50;
+    text-align: center;
+    padding: 1.2rem;
+    position: fixed;
+    bottom: 0;
+    width: 100%;
+    font-size: 1rem;
+    border-top: 1px solid rgba(0, 0, 0, 0.1);
+    transition: background-color 0.3s, color 0.3s;
+}
+.dragging {
+  opacity: 0.5;
+}
+
+.drag-over {
+  border: 2px dashed #16a085;
+  background-color: #e0f7f5;
+}
+
+
